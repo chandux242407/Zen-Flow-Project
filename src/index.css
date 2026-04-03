@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Calm Productivity Design System - Minimalist Zen */
+
+@layer base {
+  :root {
+    /* Core palette - soft, calming tones */
+    --background: 60 9% 96%; /* Warm off-white */
+    --foreground: 150 8% 25%; /* Soft dark green-gray */
+
+    --card: 60 7% 98%;
+    --card-foreground: 150 8% 25%;
+
+    --popover: 60 7% 98%;
+    --popover-foreground: 150 8% 25%;
+
+    /* Primary - Deep forest green */
+    --primary: 150 25% 32%;
+    --primary-foreground: 60 9% 96%;
+
+    /* Secondary - Soft sage */
+    --secondary: 150 12% 90%;
+    --secondary-foreground: 150 25% 32%;
+
+    /* Muted - Warm gray */
+    --muted: 60 5% 92%;
+    --muted-foreground: 150 5% 50%;
+
+    /* Accent - Earthy moss */
+    --accent: 140 18% 85%;
+    --accent-foreground: 150 25% 28%;
+
+    /* Destructive - Soft terracotta */
+    --destructive: 12 45% 55%;
+    --destructive-foreground: 60 9% 96%;
+
+    /* Borders and inputs */
+    --border: 150 8% 88%;
+    --input: 150 8% 88%;
+    --ring: 150 25% 45%;
+
+    --radius: 1rem;
+
+    /* Custom tokens for Calm Productivity */
+    --zen-shadow: 150 10% 60%;
+    --zen-glow: 150 25% 70%;
+    --success: 145 40% 45%;
+    --success-foreground: 60 9% 96%;
+    
+    /* Dopamine mode colors - slightly warmer, more vibrant */
+    --dopamine-primary: 160 45% 40%;
+    --dopamine-accent: 38 70% 75%;
+    --dopamine-success: 145 55% 50%;
+
+    /* Timer ring */
+    --timer-track: 150 8% 88%;
+    --timer-progress: 150 25% 45%;
+
+    /* Sidebar */
+    --sidebar-background: 60 7% 97%;
+    --sidebar-foreground: 150 8% 25%;
+    --sidebar-primary: 150 25% 32%;
+    --sidebar-primary-foreground: 60 9% 96%;
+    --sidebar-accent: 140 18% 90%;
+    --sidebar-accent-foreground: 150 25% 28%;
+    --sidebar-border: 150 8% 90%;
+    --sidebar-ring: 150 25% 45%;
+  }
+
+  .dark {
+    --background: 150 15% 10%;
+    --foreground: 60 9% 92%;
+
+    --card: 150 12% 13%;
+    --card-foreground: 60 9% 92%;
+
+    --popover: 150 12% 13%;
+    --popover-foreground: 60 9% 92%;
+
+    --primary: 150 30% 55%;
+    --primary-foreground: 150 15% 10%;
+
+    --secondary: 150 10% 20%;
+    --secondary-foreground: 60 9% 92%;
+
+    --muted: 150 8% 18%;
+    --muted-foreground: 150 8% 60%;
+
+    --accent: 140 15% 22%;
+    --accent-foreground: 60 9% 92%;
+
+    --destructive: 12 50% 45%;
+    --destructive-foreground: 60 9% 92%;
+
+    --border: 150 10% 20%;
+    --input: 150 10% 20%;
+    --ring: 150 30% 55%;
+
+    --timer-track: 150 10% 20%;
+    --timer-progress: 150 30% 55%;
+
+    --sidebar-background: 150 12% 11%;
+    --sidebar-foreground: 60 9% 92%;
+    --sidebar-primary: 150 30% 55%;
+    --sidebar-primary-foreground: 150 15% 10%;
+    --sidebar-accent: 140 12% 18%;
+    --sidebar-accent-foreground: 60 9% 92%;
+    --sidebar-border: 150 10% 18%;
+    --sidebar-ring: 150 30% 55%;
+  }
+
+  /* Dopamine mode */
+  .dopamine-mode {
+    --primary: 160 45% 40%;
+    --primary-foreground: 60 9% 96%;
+    --accent: 38 70% 85%;
+    --accent-foreground: 38 50% 25%;
+    --success: 145 55% 50%;
+    --timer-progress: 160 45% 45%;
+    --ring: 160 45% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+  }
+}
+
+@layer utilities {
+  /* Zen shadow - subtle, calming */
+  .shadow-zen {
+    box-shadow: 
+      0 2px 8px -2px hsl(var(--zen-shadow) / 0.08),
+      0 4px 16px -4px hsl(var(--zen-shadow) / 0.06);
+  }
+
+  .shadow-zen-lg {
+    box-shadow: 
+      0 4px 12px -3px hsl(var(--zen-shadow) / 0.1),
+      0 8px 24px -6px hsl(var(--zen-shadow) / 0.08);
+  }
+
+  /* Gentle focus ring */
+  .focus-zen {
+    @apply focus:outline-none focus:ring-2 focus:ring-ring/40 focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Smooth transitions */
+  .transition-zen {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Breathing animation for subtle attention */
+  @keyframes breathe {
+    0%, 100% { 
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% { 
+      opacity: 1;
+      transform: scale(1.02);
+    }
+  }
+
+  .animate-breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  /* Gentle fade in */
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.4s ease-out forwards;
+  }
+
+  /* Timer progress animation */
+  @keyframes timer-pulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 4px hsl(var(--timer-progress) / 0.3));
+    }
+    50% {
+      filter: drop-shadow(0 0 8px hsl(var(--timer-progress) / 0.5));
+    }
+  }
+
+  .animate-timer-pulse {
+    animation: timer-pulse 2s ease-in-out infinite;
+  }
+
+  /* Checkbox celebration */
+  @keyframes check-pop {
+    0% { transform: scale(0.8); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+
+  .animate-check-pop {
+    animation: check-pop 0.3s ease-out;
+  }
+}
